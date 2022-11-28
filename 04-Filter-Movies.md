@@ -81,7 +81,7 @@ code ./src/graphApi/movies.ts
 
 ```ts
 ...
-import { GetMoviesParams, Movie } from '../types/movies';
+import { GetMoviesParams, Movie, UpsertMovieParams } from '../types/movies';
 
 export const moviesApi = (session: Session) => ({
   ...
@@ -89,8 +89,7 @@ export const moviesApi = (session: Session) => ({
     params: GetMoviesParams = { titles: [] }
   ): Promise<Movie[]> => {
     const result = await session.run(getMovies, params);
-    const movies = result.records.map((record) => record.get('movie'));
-    return movies;
+    ...
   },
 });
 ```
