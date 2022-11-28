@@ -140,11 +140,22 @@ RETURN movie {
 ### Test Result
 
 ```bash
-npm test -- --watch
+npm test -- --watch # Should pass
 ```
 
 ```
-<Result>
+Determining test suites to run...
+Neo4j container found at localhost:55001
+ PASS  src/graphApi/movies.test.ts
+  moviesApi
+    ✓ should create 2 movies (14 ms)
+    ✓ should get the 2 movies previously created (6 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        0.239 s, estimated 1 s
+Ran all test suites.
 ```
 
 ### Commit
