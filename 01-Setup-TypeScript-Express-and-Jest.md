@@ -14,7 +14,7 @@ npm init -y
 npm install dotenv express neo4j-driver ts-node-dev
 ```
 
-```
+```bash
 npm install --save-dev @types/express @types/jest jest jest-extended testcontainers ts-jest typescript
 ```
 
@@ -88,7 +88,7 @@ import 'jest-extended';
 ### Node Config
 
 ```bash
-node ./package.json
+code ./package.json
 ```
 
 ```json
