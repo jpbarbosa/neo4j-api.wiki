@@ -159,6 +159,14 @@ main();
 npm run dev
 ```
 
+### Commit
+
+```bash
+git init
+git add .
+git commit -m "Setup TypeScript, Express, and Jest"
+```
+
 ### Next step
 
 [Setup Testcontainers Neo4j](02-Setup-Testcontainers-Neo4j)
