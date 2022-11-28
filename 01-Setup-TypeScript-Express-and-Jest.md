@@ -182,9 +182,6 @@ npm test # Should pass
 ```
 
 ```
-> neo4j-api-tutorial@1.0.0 test
-> jest
-
  PASS  src/graphApi/movies.test.ts
   moviesApi
     ✓ should return upcoming movies data (1 ms)
