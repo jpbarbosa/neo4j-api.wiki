@@ -118,7 +118,7 @@ RETURN movie {
 ### Test Result
 
 ```bash
-npm test -- --watch  # Should pass
+npm test -- --watch # Should pass
 ```
 
 ```
