@@ -30,7 +30,7 @@ describe('moviesApi', () => {
 ```
 
 ```bash
-npm test -- --watch
+npm test -- --watch # Should fail
 ```
 
 ### Sample Data
