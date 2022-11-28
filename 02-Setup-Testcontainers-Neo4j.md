@@ -143,12 +143,25 @@ export default config;
 ### Test Result
 
 ```bash
-npm test -- --watch
+npm test # Should pass
 ```
 
 ```
-<Result>
+Determining test suites to run...
+Neo4j container is being created...
+ PASS  src/graphApi/movies.test.ts
+  moviesApi
+    ✓ should create a movie (70 ms)
+    ✓ should return upcoming movies data
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        1.334 s
+Ran all test suites.
 ```
+
+PS.: Ensure Docker Desktop is running to avoid "No Docker client strategy found" error.
 
 ### Commit
 
