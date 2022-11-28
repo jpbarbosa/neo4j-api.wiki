@@ -228,6 +228,15 @@ export const moviesApi = (session: Session) => ({
 ### Cyphers
 
 ```bash
+code ./src/cyphers/movies/index.ts
+```
+
+```ts
+...
+export const upsertMoviesActors = cypherFromFile('upsertMoviesActors');
+```
+
+```bash
 code ./src/cyphers/movies/upsertMoviesActors.cypher
 ```
 
