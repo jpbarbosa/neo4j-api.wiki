@@ -77,6 +77,14 @@ const config: Config = {
 export default config;
 ```
 
+```bash
+code ./src/global.d.ts
+```
+
+```ts
+import 'jest-extended';
+```
+
 ### Node Config
 
 ```bash
