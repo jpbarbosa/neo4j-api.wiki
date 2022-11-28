@@ -124,7 +124,7 @@ describe('moviesApi', () => {
 ```
 
 ```bash
-npm test -- --watch
+npm test # Should fail
 ```
 
 ### Basic API
@@ -173,6 +173,27 @@ main();
 
 ```bash
 npm run dev
+```
+
+### Test Result
+
+```bash
+npm test # Should pass
+```
+
+```
+> neo4j-api-tutorial@1.0.0 test
+> jest
+
+ PASS  src/graphApi/movies.test.ts
+  moviesApi
+    ✓ should return upcoming movies data (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.568 s, estimated 1 s
+Ran all test suites.
 ```
 
 ### Commit
