@@ -8,7 +8,6 @@ code ./src/graphApi/movies.test.ts
 
 ```ts
 ...
-import { sampleMovies } from '../sampleData/movies';
 
 describe('moviesApi', () => {
   ...
