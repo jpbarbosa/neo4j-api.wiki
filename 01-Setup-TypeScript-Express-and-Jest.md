@@ -1,0 +1,164 @@
+# Setup TypeScript, Express, and Jest
+
+### Create a new Node project
+
+```bash
+mkdir neo4j-api
+cd neo4j-api
+npm init -y
+```
+
+### Install required packages
+
+```bash
+npm install dotenv express neo4j-driver ts-node-dev
+```
+
+```
+npm install --save-dev @types/express @types/jest jest jest-extended testcontainers ts-jest typescript
+```
+
+### Open Visual Studio Code
+
+```bash
+code .
+```
+
+### Git Ignore
+
+```bash
+code ./.gitignore
+```
+
+```
+node_modules/
+.env
+.neo4jContainerConfig.json
+```
+
+### TypeScript Config
+
+```bash
+code ./tsconfig.json
+```
+
+```json
+{
+  "compilerOptions": {
+    "target": "es2021",                                  /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */
+    "module": "commonjs",                                /* Specify what module code is generated. */
+    "rootDir": "./src",                                  /* Specify the root folder within your source files. */
+    "outDir": "./build",                                 /* Specify an output folder for all emitted files. */
+    "esModuleInterop": true,                             /* Emit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility. */
+    "forceConsistentCasingInFileNames": true,            /* Ensure that casing is correct in imports. */
+    "strict": true,                                      /* Enable all strict type-checking options. */
+    "skipLibCheck": true                                 /* Skip type checking all .d.ts files. */
+  }
+}
+```
+
+### Jest Config
+
+```bash
+code ./jest.config.ts
+```
+
+```ts
+import type { Config } from 'jest';
+import { defaults } from 'jest-config';
+
+const config: Config = {
+  preset: 'ts-jest',
+  testEnvironment: 'node',
+  setupFilesAfterEnv: ['jest-extended/all'],
+  moduleFileExtensions: [...defaults.moduleFileExtensions, 'cypher'],
+};
+
+export default config;
+```
+
+### Node Config
+
+```bash
+node ./package.json
+```
+
+```json
+{
+  ...
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only ./src/index.ts",
+    "test": "jest"
+  },
+  ...
+}
+```
+
+### Basic Test
+
+```bash
+code ./src/graphApi/movies.test.ts
+```
+
+```ts
+import { moviesApi } from './movies';
+
+describe('moviesApi', () => {
+  it('should return upcoming movies data', async () => {
+    const result = await moviesApi().getMovies();
+    expect(result).toEqual('Upcoming movies data');
+  });
+});
+```
+
+```bash
+npm test -- --watch
+```
+
+### Basic API
+
+```ts
+export const moviesApi = () => ({
+  getMovies: async () => {
+    return 'Upcoming movies data';
+  },
+});
+```
+
+### Express App
+
+```bash
+code ./src/index.ts
+```
+
+```ts
+import express from 'express';
+import dotenv from 'dotenv';
+import { moviesApi } from './graphApi/movies';
+
+dotenv.config();
+
+const main = async () => {
+  const port = process.env.PORT || 8000;
+  const app = express();
+
+  app.get('/', async (req, res) => {
+    const result = await moviesApi().getMovies();
+    res.send(result);
+  });
+
+  app.listen(port, () => {
+    console.log(`App listening on port ${port}.`);
+  });
+};
+
+main();
+```
+
+```bash
+npm run dev
+```
+
+### Next step
+
+[Setup Testcontainers Neo4j](02-Setup-Testcontainers-Neo4j)
