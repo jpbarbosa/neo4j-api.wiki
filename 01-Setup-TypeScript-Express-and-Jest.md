@@ -129,6 +129,10 @@ npm test -- --watch
 
 ### Basic API
 
+```bash
+code ./src/graphApi/movies.ts
+```
+
 ```ts
 export const moviesApi = () => ({
   getMovies: async () => {
