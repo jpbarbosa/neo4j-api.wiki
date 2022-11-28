@@ -48,6 +48,10 @@ describe('moviesApi', () => {
 });
 ```
 
+```bash
+npm test # Should fail
+```
+
 ### Read and Write Testcontainers Neo4j Config
 
 ```bash
