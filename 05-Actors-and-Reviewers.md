@@ -234,6 +234,7 @@ code ./src/cyphers/movies/index.ts
 ```ts
 ...
 export const upsertMoviesActors = cypherFromFile('upsertMoviesActors');
+export const upsertMoviesReviewers = cypherFromFile('upsertMoviesReviewers');
 ```
 
 ```bash
