@@ -98,6 +98,21 @@ export const moviesApi = (session: Session) => ({
 ### Cyphers
 
 ```bash
+code ./src/cyphers/movies/index.ts
+```
+
+```ts
+import { readFileSync } from 'fs';
+import { join } from 'path';
+
+const cypherFromFile = (name: string) =>
+  readFileSync(join(__dirname, `./${name}.cypher`)).toString();
+
+export const upsertMovies = cypherFromFile('upsertMovies');
+export const getMovies = cypherFromFile('getMovies');
+```
+
+```bash
 code ./src/cyphers/movies/upsertMovies.cypher
 ```
 
@@ -120,21 +135,6 @@ MATCH (movie:Movie)
 RETURN movie {
   .*
 }
-```
-
-```bash
-code ./src/cyphers/movies/index.ts
-```
-
-```ts
-import { readFileSync } from 'fs';
-import { join } from 'path';
-
-const cypherFromFile = (name: string) =>
-  readFileSync(join(__dirname, `./${name}.cypher`)).toString();
-
-export const upsertMovies = cypherFromFile('upsertMovies');
-export const getMovies = cypherFromFile('getMovies');
 ```
 
 ### Test Result
