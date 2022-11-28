@@ -45,6 +45,10 @@ export type Movie = {
   released: number;
   tagline: string;
 };
+
+export type UpsertMovieParams = {
+  movies: Movie[];
+};
 ```
 
 ```bash
@@ -66,6 +70,29 @@ export const sampleMovies: Movie[] = [
     tagline: 'Because life is too beautiful a thing to waste.',
   },
 ];
+```
+
+### API Methods
+
+```bash
+code ./src/graphApi/movies.ts
+```
+
+```ts
+import { Session } from 'neo4j-driver';
+import { getMovies, upsertMovies } from '../cyphers/movies';
+import { Movie, UpsertMovieParams } from '../types/movies';
+
+export const moviesApi = (session: Session) => ({
+  upsertMovie: async (params: UpsertMovieParams) => {
+    return await session.run(upsertMovies, params);
+  },
+  getMovies: async (): Promise<Movie[]> => {
+    const result = await session.run(getMovies);
+    const movies = result.records.map((record) => record.get('movie'));
+    return movies;
+  },
+});
 ```
 
 ### Cyphers
@@ -108,29 +135,6 @@ const cypherFromFile = (name: string) =>
 
 export const upsertMovies = cypherFromFile('upsertMovies');
 export const getMovies = cypherFromFile('getMovies');
-```
-
-### API Methods
-
-```bash
-code ./src/graphApi/movies.ts
-```
-
-```ts
-import { Session } from 'neo4j-driver';
-import { getMovies, upsertMovies } from '../cyphers/movies';
-import { Movie } from '../types/movies';
-
-export const moviesApi = (session: Session) => ({
-  upsertMovie: async (params: Record<string, any>) => {
-    return await session.run(upsertMovies, params);
-  },
-  getMovies: async (): Promise<Movie[]> => {
-    const result = await session.run(getMovies);
-    const movies = result.records.map((record) => record.get('movie'));
-    return movies;
-  },
-});
 ```
 
 ### Test Result
