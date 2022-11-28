@@ -24,7 +24,7 @@ npm install --save-dev @types/express @types/jest jest jest-extended testcontain
 code .
 ```
 
-### Git Ignore
+### Git Ignore and Init
 
 ```bash
 code ./.gitignore
@@ -34,6 +34,10 @@ code ./.gitignore
 node_modules/
 .env
 .neo4jContainerConfig.json
+```
+
+```bash
+git init
 ```
 
 ### TypeScript Config
@@ -170,7 +174,6 @@ npm run dev
 ### Commit
 
 ```bash
-git init
 git add .
 git commit -m "Setup TypeScript, Express, and Jest"
 ```
