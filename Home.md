@@ -9,6 +9,6 @@ A guide to build an Neo4j API with TypeScript, in a TDD fashion backed by Jest a
 3. [Upsert and Get Movies](03-Upsert-and-Get-Movies)
 4. [Filter Movies](04-Filter-Movies)
 5. [Actors and Reviewers](05-Actors-and-Reviewers)
-6. [Delete Movies](06-Delete Movies)
+6. [Delete Movies](06-Delete-Movies)
 7. [Express Endpoints](07-Express-Endpoints)
 8. [Additional Type Checking](09-Additional-Type-Checking)
