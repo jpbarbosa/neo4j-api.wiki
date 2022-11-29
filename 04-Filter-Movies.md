@@ -13,26 +13,28 @@ describe('moviesApi', () => {
   ...
 
   it('should get only The Godfather', async () => {
+    const theGodfatherSample = sampleMovies.find(
+      (movie) => movie.title === 'The Godfather'
+    )!;
+
     const results = await moviesApi(session).getMovies({
       titles: ['The Godfather'],
     });
 
-    results.forEach((result) => {
-      const sampleMovie = sampleMovies.find(
-        (item) => item.title === result.title
-      )!;
-      expect(result).toEqual(sampleMovie);
-    });
+    const theGodfatherResult = results[0];
+
+    expect(results).toHaveLength(1);
+    expect(theGodfatherResult).toEqual(theGodfatherSample);
   });
 
   it('should update The Godfather tagline', async () => {
-    const theGodfather = sampleMovies.find(
+    const theGodfatherSample = sampleMovies.find(
       (movie) => movie.title === 'The Godfather'
     )!;
-    theGodfather.tagline = "An offer you can't refuse. Updated.";
+    theGodfatherSample.tagline = "An offer you can't refuse. Updated.";
 
     await moviesApi(session).upsertMovie({
-      movies: [theGodfather],
+      movies: [theGodfatherSample],
     });
 
     const movies = await moviesApi(session).getMovies({
@@ -42,7 +44,7 @@ describe('moviesApi', () => {
       (movie) => movie.title === 'The Godfather'
     )!;
 
-    expect(theGodfatherUpdated.tagline).toEqual(theGodfather.tagline);
+    expect(theGodfatherUpdated.tagline).toEqual(theGodfatherSample.tagline);
   });
 });
 ```
