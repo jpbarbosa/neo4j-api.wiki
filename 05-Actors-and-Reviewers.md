@@ -50,6 +50,28 @@ describe('moviesApi', () => {
     });
   });
 
+  // Replace existing code
+  it('should get only The Godfather', async () => {
+    const results = await moviesApi(session).getMovies({
+      titles: ['The Godfather'],
+    });
+
+    results.forEach((result) => {
+      const sampleMovie = sampleMovies.find(
+        (item) => item.title === result.title
+      )!;
+      const { actors, reviewers, ...rootProps } = sampleMovie;
+      const {
+        actors: resultActors,
+        reviewers: resultReviewers,
+        ...resultRootProps
+      } = result;
+      expect(resultRootProps).toEqual(rootProps);
+      expect(resultActors).toIncludeSameMembers(actors);
+      expect(resultReviewers).toIncludeSameMembers(reviewers);
+    });
+  });
+
   // Add new code
   it('should add one actor and one reviewer to The Godfather', async () => {
     const theGodfather = sampleMovies.find(
