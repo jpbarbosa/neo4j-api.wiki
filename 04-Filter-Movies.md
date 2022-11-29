@@ -21,15 +21,7 @@ describe('moviesApi', () => {
       const sampleMovie = sampleMovies.find(
         (item) => item.title === result.title
       )!;
-      const { actors, reviewers, ...rootProps } = sampleMovie;
-      const {
-        actors: resultActors,
-        reviewers: resultReviewers,
-        ...resultRootProps
-      } = result;
-      expect(resultRootProps).toEqual(rootProps);
-      expect(resultActors).toIncludeSameMembers(actors);
-      expect(resultReviewers).toIncludeSameMembers(reviewers);
+      expect(result).toEqual(sampleMovie);
     });
   });
 
