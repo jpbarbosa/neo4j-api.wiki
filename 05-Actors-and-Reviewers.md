@@ -213,7 +213,7 @@ import {
 import { GetMoviesParams, Movie, UpsertMovieParams } from '../types/movies';
 
 export const moviesApi = (session: Session) => ({
-  upsertMovie: async (params: Record<string, any>) => {
+  upsertMovie: async (params: UpsertMovieParams) => {
     const tx = await session.beginTransaction();
     const moviesResult = await tx.run(upsertMovies, params);
     const actorsResult = await tx.run(upsertMoviesActors, params);
