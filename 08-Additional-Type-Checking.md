@@ -99,7 +99,7 @@ export const moviesApi = (...) => ({
 });
 ```
 
-### Test Result
+### Result
 
 <img width="1280" alt="Screen Shot 2022-11-28 at 9 54 45 PM" src="https://user-images.githubusercontent.com/2099381/204412088-740b0fc6-9ebc-4bfa-a69a-c28d3b44f353.png">
 
