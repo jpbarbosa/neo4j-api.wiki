@@ -8,7 +8,6 @@ code ./src/graphApi/movies.test.ts
 
 ```ts
 ...
-import { sampleMovies } from '../sampleData/movies';
 
 describe('moviesApi', () => {
   ...
@@ -111,7 +110,7 @@ describe('moviesApi', () => {
 ```
 
 ```bash
-npm test -- --watch
+npm test -- --watch # Should fail
 ```
 
 ### Sample Data
@@ -334,7 +333,7 @@ RETURN movie {
 ### Test Result
 
 ```bash
-npm test -- --watch
+npm test -- --watch # Should pass
 ```
 
 ```
