@@ -29,7 +29,7 @@ describe('moviesApi', () => {
 ```
 
 ```bash
-npm test -- --watch
+npm test -- --watch # Should fail
 ```
 
 ### Types
@@ -97,7 +97,7 @@ RETURN $titles AS titles
 ### Test Result
 
 ```bash
-npm test -- --watch
+npm test -- --watch # Should pass
 ```
 
 ```
