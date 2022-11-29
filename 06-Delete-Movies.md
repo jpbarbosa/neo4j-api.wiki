@@ -61,7 +61,7 @@ import {
   upsertMoviesActors,
   upsertMoviesReviewers,
 } from '../cyphers/movies';
-import { DeleteMoviesParams, GetMoviesParams, Movie } from '../types/movies';
+import { DeleteMoviesParams, GetMoviesParams, Movie, UpsertMovieParams } from '../types/movies';
 
 export const moviesApi = (session: Session) => ({
   ...
