@@ -13,7 +13,7 @@ import { sampleMovies } from '../sampleData/movies';
 describe('moviesApi', () => {
   ...
 
-  // Please remove all previous tests
+  // Replace all previous tests with the following:
 
   it('should create 2 movies', async () => {
     const result = await moviesApi(session).upsertMovie({
