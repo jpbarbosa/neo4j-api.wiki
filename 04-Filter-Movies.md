@@ -113,7 +113,20 @@ npm test -- --watch # Should pass
 ```
 
 ```
-<Result>
+Determining test suites to run...
+Neo4j container found at localhost:55001
+ PASS  src/graphApi/movies.test.ts
+  moviesApi
+    ✓ should create 2 movies (19 ms)
+    ✓ should get the 2 movies previously created (9 ms)
+    ✓ should get only The Godfather (5 ms)
+    ✓ should update The Godfather tagline (14 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        0.199 s, estimated 1 s
+Ran all test suites related to changed files.
 ```
 
 ### Commit
