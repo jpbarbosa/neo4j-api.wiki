@@ -12,6 +12,7 @@ code ./src/graphApi/movies.test.ts
 describe('moviesApi', () => {
   ...
 
+  // Replace existing code
   it('should create 2 movies', async () => {
     const { moviesResult, actorsResult, reviewersResult } = await moviesApi(
       session
@@ -29,6 +30,7 @@ describe('moviesApi', () => {
     expect(reviewersResultStats.nodesCreated).toBe(2);
   });
 
+  // Replace existing code
   it('should get the 2 movies previously created', async () => {
     const movies = await moviesApi(session).getMovies();
 
@@ -48,6 +50,7 @@ describe('moviesApi', () => {
     });
   });
 
+  // Add new code
   it('should add one actor and one reviewer to The Godfather', async () => {
     const theGodfather = sampleMovies.find(
       (movie) => movie.title === 'The Godfather'
@@ -81,6 +84,7 @@ describe('moviesApi', () => {
     );
   });
 
+  // Add new code
   it('should remove one actor and one reviewer from The Godfather', async () => {
     const theGodfather = sampleMovies.find(
       (movie) => movie.title === 'The Godfather'
@@ -106,6 +110,8 @@ describe('moviesApi', () => {
       theGodfather.reviewers
     );
   });
+
+  ...
 });
 ```
 
