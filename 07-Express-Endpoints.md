@@ -7,17 +7,14 @@ code ./src/index.ts
 ```
 
 ```ts
-import express from 'express';
-import dotenv from 'dotenv';
-import { moviesApi } from './graphApi/movies';
+...
 import { createSession } from './graphApi/utils/createNeo4jSession';
 import { sampleMovies } from './sampleData/movies';
 
 dotenv.config();
 
 const main = async () => {
-  const port = process.env.PORT || 8000;
-  const app = express();
+  ...
 
   const session = createSession();
 
@@ -50,9 +47,7 @@ const main = async () => {
     res.send(result);
   });
 
-  app.listen(port, () => {
-    console.log(`App listening on port ${port}.`);
-  });
+  app.listen(...);
 };
 
 main();
