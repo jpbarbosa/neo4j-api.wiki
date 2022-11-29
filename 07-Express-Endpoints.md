@@ -136,9 +136,7 @@ npm run dev
 open http://localhost:8000
 ```
 
-```
-<Result>
-```
+<img width="1280" alt="image" src="https://user-images.githubusercontent.com/2099381/204410689-b6172ec9-657c-40fc-8f65-51ded72b3c37.png">
 
 ### Commit
 
