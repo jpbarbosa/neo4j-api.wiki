@@ -210,7 +210,7 @@ import {
   upsertMoviesActors,
   upsertMoviesReviewers,
 } from '../cyphers/movies';
-import { Movie } from '../types/movies';
+import { GetMoviesParams, Movie, UpsertMovieParams } from '../types/movies';
 
 export const moviesApi = (session: Session) => ({
   upsertMovie: async (params: Record<string, any>) => {
