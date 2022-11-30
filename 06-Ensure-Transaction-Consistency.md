@@ -119,4 +119,4 @@ git commit -m "Ensure Transaction Consistency"
 
 ### Next step
 
-[Express Endpoints](07-Delete-Movies)
+[Express Endpoints](07-Express-Endpoints)
