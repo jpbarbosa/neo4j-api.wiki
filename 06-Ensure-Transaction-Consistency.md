@@ -119,4 +119,4 @@ git commit -m "Ensure Transaction Consistency"
 
 ### Next step
 
-[Delete-Movies](07-Delete-Movies)
+[Delete Movies](07-Delete-Movies)
