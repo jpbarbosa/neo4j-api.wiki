@@ -147,4 +147,4 @@ git commit -m "Express Endpoints"
 
 ### Next step
 
-[Additional Type Checking](08-Additional-Type-Checking)
+[Additional Type Checking](09-Additional-Type-Checking)

@@ -129,4 +129,4 @@ git commit -m "Delete Movies"
 
 ### Next step
 
-[Express Endpoints](07-Express-Endpoints)
+[Express Endpoints](08-Express-Endpoints)
