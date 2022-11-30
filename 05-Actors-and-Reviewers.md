@@ -387,4 +387,4 @@ git commit -m "Actors and Reviewers"
 
 ### Next step
 
-[Delete Movies](06-Delete-Movies)
+[Ensure Transaction Consistency](06-Ensure-Transaction-Consistency.md)
