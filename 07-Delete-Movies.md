@@ -111,10 +111,11 @@ Neo4j container found at localhost:55001
     ✓ should add one actor and one reviewer to The Godfather (22 ms)
     ✓ should remove one actor and one reviewer from The Godfather (20 ms)
     ✓ should update The Godfather tagline (19 ms)
+    ✓ should not create any data when an error occurs in the transaction (13 ms)
     ✓ should delete The Godfather (24 ms)
 
 Test Suites: 1 passed, 1 total
-Tests:       7 passed, 7 total
+Tests:       8 passed, 8 total
 Snapshots:   0 total
 Time:        0.404 s
 Ran all test suites related to changed files.
