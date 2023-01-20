@@ -99,7 +99,7 @@ code ./package.json
 {
   ...
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only ./src/index.ts",
+    "dev": "ts-node-dev --respawn --transpile-only --watch ./src/**/*.cypher ./src/index.ts",
     "test": "jest"
   },
   ...
